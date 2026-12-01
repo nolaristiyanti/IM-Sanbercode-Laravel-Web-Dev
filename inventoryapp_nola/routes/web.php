@@ -8,7 +8,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\GameController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\AuthController;
-use App\Http\Middleware\AdminMiddleware;
+use App\Http\Controllers\ProfileController;
 
 // Protected routes (Authenticated)
 Route::middleware(['auth'])->group(function() {
@@ -55,6 +55,11 @@ Route::middleware(['auth'])->group(function() {
     // products
     // crud products
     Route::resource('/product', ProductController::class);
+
+    // profile
+    Route::get('/profile', [ProfileController::class, 'getProfile']);
+    Route::post('/profile', [ProfileController::class, 'store']);
+    Route::put('/profile', [ProfileController::class, 'update']);
 
     // auth
     // logout
