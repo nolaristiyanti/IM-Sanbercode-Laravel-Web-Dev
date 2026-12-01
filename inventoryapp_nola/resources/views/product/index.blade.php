@@ -4,7 +4,9 @@
 @endsection
 
 @section('content')
+    @if (Auth::check() && Auth::user()->role === "admin")
     <a href="/product/create" class="btn btn-primary btn-sm my-3">Tambah</a>
+    @endif
 
     @session('success')
         <div class="alert alert-success">{{$value}}</div>
@@ -23,6 +25,7 @@
                     <div class="d-grid">
                         <a href="/product/{{$product->id}}" class="btn btn-primary">Read More</a>
                     </div>
+                    @if (Auth::check() && Auth::user()->role === "admin")
                     <div class="row my-3">
                         <div class="col">
                             <div class="d-grid">
@@ -39,6 +42,7 @@
                             </form>
                         </div>
                     </div>
+                    @endif
                 </div>
             </div>
         </div>

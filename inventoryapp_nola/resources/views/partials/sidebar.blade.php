@@ -36,6 +36,7 @@
                 <span class="hide-menu">Form Input</span>
               </a>
             </li> --}}
+            @if (Auth::check() && Auth::user()->role === "admin")
             <li class="sidebar-item">
               <a class="sidebar-link" href="/category" aria-expanded="false">
                 <span>
@@ -44,10 +45,11 @@
                 <span class="hide-menu">Category</span>
               </a>
             </li>
+            @endif
             <li class="sidebar-item">
               <a class="sidebar-link" href="/product" aria-expanded="false">
                 <span>
-                  <iconify-icon icon="solar:layers-minimalistic-bold-duotone" class="fs-6"></iconify-icon>
+                  <iconify-icon icon="solar:t-shirt-outline" class="fs-6"></iconify-icon>
                 </span>
                 <span class="hide-menu">Product</span>
               </a>

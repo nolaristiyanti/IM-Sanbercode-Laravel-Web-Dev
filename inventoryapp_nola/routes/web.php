@@ -5,47 +5,70 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\FormController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CategoryController;
-
 use App\Http\Controllers\GameController;
-
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\AuthController;
+use App\Http\Middleware\AdminMiddleware;
 
-Route::get('/', [HomeController::class, 'home']);
-Route::get('/register', [FormController::class, 'register']);
-Route::post('/welcome', [DashboardController::class, 'welcome']);
+// Protected routes (Authenticated)
+Route::middleware(['auth'])->group(function() {
+    Route::get('/', [HomeController::class, 'home']);
 
-// categories
-// create data
-Route::get('/category/create', [CategoryController::class, 'create']);
-Route::post('/category', [CategoryController::class, 'store']);
+    Route::get('/register', [FormController::class, 'register']);
+    Route::post('/welcome', [DashboardController::class, 'welcome']);
 
-// get data
-Route::get('/category', [CategoryController::class, 'index']);
-Route::get('/category/{id}', [CategoryController::class, 'show']);
+    // Admin Only
+    Route::middleware(['admin'])->group(function() {
+        // categories
+        // create data
+        Route::get('/category/create', [CategoryController::class, 'create']);
+        Route::post('/category', [CategoryController::class, 'store']);
 
-// update data
-Route::get('/category/{id}/edit', [CategoryController::class, 'edit']);
-Route::put('/category/{id}', [CategoryController::class, 'update']);
+        // get data
+        Route::get('/category', [CategoryController::class, 'index']);
+        Route::get('/category/{id}', [CategoryController::class, 'show']);
 
-// delete data
-Route::delete('/category/{id}', [CategoryController::class, 'destroy']);
+        // update data
+        Route::get('/category/{id}/edit', [CategoryController::class, 'edit']);
+        Route::put('/category/{id}', [CategoryController::class, 'update']);
 
-// game
-// create data
-Route::get('/game/create', [GameController::class, 'create']);
-Route::post('/game', [GameController::class, 'store']);
+        // delete data
+        Route::delete('/category/{id}', [CategoryController::class, 'destroy']);
+    });
 
-// get data
-Route::get('/game', [GameController::class, 'index']);
-Route::get('/game/{id}', [GameController::class, 'show']);
+    // game
+    // create data
+    Route::get('/game/create', [GameController::class, 'create']);
+    Route::post('/game', [GameController::class, 'store']);
 
-// update data
-Route::get('/game/{id}/edit', [GameController::class, 'edit']);
-Route::put('/game/{id}', [GameController::class, 'update']);
+    // get data
+    Route::get('/game', [GameController::class, 'index']);
+    Route::get('/game/{id}', [GameController::class, 'show']);
 
-// delete data
-Route::delete('/game/{id}', [GameController::class, 'destroy']);
+    // update data
+    Route::get('/game/{id}/edit', [GameController::class, 'edit']);
+    Route::put('/game/{id}', [GameController::class, 'update']);
 
-// products
-// crud products
-Route::resource('/product', ProductController::class);
+    // delete data
+    Route::delete('/game/{id}', [GameController::class, 'destroy']);
+
+    // products
+    // crud products
+    Route::resource('/product', ProductController::class);
+
+    // auth
+    // logout
+    Route::post('/logout', [AuthController::class, 'logout']);
+});
+
+// Public routes (Guest)
+Route::middleware(['guest'])->group(function () {
+    // auth
+    // register
+    Route::get('/register', [AuthController::class, 'formregister']);
+    Route::post('/register', [AuthController::class, 'register']);
+
+    // login
+    Route::get('/login', [AuthController::class, 'formlogin']);
+    Route::post('/login', [AuthController::class, 'login'])->name('login');
+});
