@@ -14,7 +14,7 @@ class CategoryController extends Controller
 
     public function store(Request $request) {
         $request->validate([
-            "name" => ["required", "max:255", "min:5"],
+            "name" => ["required", "max:255", "min:3"],
             "description" => ["required"]
         ], [
             "required" => "Inputan :attribute wajib diisi",

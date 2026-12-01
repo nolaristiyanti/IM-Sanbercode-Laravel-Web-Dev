@@ -8,6 +8,8 @@ use App\Http\Controllers\CategoryController;
 
 use App\Http\Controllers\GameController;
 
+use App\Http\Controllers\ProductController;
+
 Route::get('/', [HomeController::class, 'home']);
 Route::get('/register', [FormController::class, 'register']);
 Route::post('/welcome', [DashboardController::class, 'welcome']);
@@ -43,3 +45,7 @@ Route::put('/game/{id}', [GameController::class, 'update']);
 
 // delete data
 Route::delete('/game/{id}', [GameController::class, 'destroy']);
+
+// products
+// crud products
+Route::resource('/product', ProductController::class);
