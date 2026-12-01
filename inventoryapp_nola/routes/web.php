@@ -9,6 +9,7 @@ use App\Http\Controllers\GameController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TransactionController;
 
 // Protected routes (Authenticated)
 Route::middleware(['auth'])->group(function() {
@@ -60,6 +61,11 @@ Route::middleware(['auth'])->group(function() {
     Route::get('/profile', [ProfileController::class, 'getProfile']);
     Route::post('/profile', [ProfileController::class, 'store']);
     Route::put('/profile', [ProfileController::class, 'update']);
+
+    // transactions
+    Route::get('/transaction', [TransactionController::class, 'index']);
+    Route::get('/transaction/create', [TransactionController::class, 'create']);
+    Route::post('/transaction', [TransactionController::class, 'store']);
 
     // auth
     // logout

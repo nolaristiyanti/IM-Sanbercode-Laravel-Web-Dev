@@ -54,6 +54,14 @@
                 <span class="hide-menu">Product</span>
               </a>
             </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="/transaction" aria-expanded="false">
+                <span>
+                  <iconify-icon icon="solar:box-line-duotone" class="fs-6"></iconify-icon>
+                </span>
+                <span class="hide-menu">Transaction</span>
+              </a>
+            </li>
             {{-- <li class="sidebar-item">
               <a class="sidebar-link" href="/game" aria-expanded="false">
                 <span>
