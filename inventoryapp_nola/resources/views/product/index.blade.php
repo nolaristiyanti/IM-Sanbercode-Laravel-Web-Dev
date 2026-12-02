@@ -5,7 +5,7 @@
 
 @section('content')
     @if (Auth::check() && Auth::user()->role === "admin")
-    <a href="/product/create" class="btn btn-primary btn-sm my-3">Tambah</a>
+    <a href="/product/create" class="btn btn-primary my-3">Tambah</a>
     @endif
 
     @session('success')
@@ -18,6 +18,7 @@
             <div class="card">
                 <img src="{{asset('image/'.$product->image)}}" alt="...">
                 <div class="card-body">
+                    <span class="badge bg-primary my-3">{{$product->category->name}}</span>
                     <h5 class="card-title">{{Str::limit($product->name, 20, '...')}}</h5>
                     <p class="text-primary fw-bold">{{$product->price}}</p>
                     <p class="text-primary">Jumlah Stock: {{$product->stock}}</p>

@@ -12,5 +12,5 @@
     <p class="text-primary">Stock: {{$product->stock}}</p>
     <p>{{$product->description}}</p>
     
-    <a href="/product" class="btn btn-secondary btn-sm">Kembali</a>
+    <a href="/product" class="btn btn-secondary">Kembali</a>
 @endsection

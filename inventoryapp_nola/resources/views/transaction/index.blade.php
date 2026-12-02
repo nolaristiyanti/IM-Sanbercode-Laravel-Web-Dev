@@ -22,9 +22,6 @@
                 <th scope="col">Product</th>
                 <th scope="col">Type</th>
                 <th scope="col">Amount</th>
-                @if (Auth::check() && Auth::user()->role === "admin")
-                <th scope="col">Action</th>
-                @endif
             </tr>
         </thead>
         <tbody>
@@ -35,17 +32,12 @@
                     <td>{{$transaction->product->name}}</td>
                     <td>
                         @if($transaction->type === 'in')
-                            <span class="badge bg-success text-dark">{{$transaction->type}}</span>
+                            <span class="badge bg-success">{{$transaction->type}}</span>
                         @else
-                            <span class="badge bg-warning text-dark">{{$transaction->type}}</span>
+                            <span class="badge bg-danger">{{$transaction->type}}</span>
                         @endif
                     </td>
                     <td>{{$transaction->amount}}</td>
-                    @if (Auth::check() && Auth::user()->role === "admin")
-                    <td>
-                        <a href="/transaction/{{$transaction->id}}/edit" class="btn btn-warning btn-sm">Edit</a>
-                    </td>
-                     @endif
                 </tr>
             @empty
                 <tr>

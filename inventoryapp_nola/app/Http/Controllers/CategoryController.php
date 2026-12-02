@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Models\Category;
 
 class CategoryController extends Controller
 {
@@ -42,7 +43,9 @@ class CategoryController extends Controller
     }
 
     public function show($id) {
-        $category = DB::table("categories")->where("id", $id)->first();
+        // $category = DB::table("categories")->where("id", $id)->first();
+        $category = Category::findOrFail($id);
+        $products = $category->product;
 
         // return $category;
         return view('category.detail', ["category" => $category]);
@@ -57,7 +60,7 @@ class CategoryController extends Controller
 
     public function update($id, Request $request) {
         $request->validate([
-            "name" => ["required", "max:255", "min:5"],
+            "name" => ["required", "max:255", "min:3"],
             "description" => ["required"]
         ], [
             "required" => "Inputan :attribute wajib diisi",

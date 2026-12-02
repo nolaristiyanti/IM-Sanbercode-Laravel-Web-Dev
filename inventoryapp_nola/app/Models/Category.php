@@ -9,4 +9,8 @@ class Category extends Model
     protected $table = "categories";
 
     protected $fillable = ["name", "description"];
+
+    public function product() {
+        return $this->hasMany(Product::class, "category_id");
+    }
 }
