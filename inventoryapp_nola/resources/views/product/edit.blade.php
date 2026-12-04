@@ -51,7 +51,7 @@
         </div>
         <div class="mb-3">
             <label class="form-label">Description</label>
-            <textarea class="form-control" name="description" id="" cols="30" rows="10"> value="{{old('description') ?: $product->description}}"</textarea>
+            <textarea class="form-control" name="description" id="" cols="30" rows="10">{{old('description') ?: $product->description}}</textarea>
         </div>
         <button type="submit" class="btn btn-primary">Submit</button>
     </form>

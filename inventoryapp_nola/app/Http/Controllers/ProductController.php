@@ -99,7 +99,7 @@ class ProductController extends Controller implements HasMiddleware
     {
         $request->validate([
             "name" => ["required", "max:255", "min:3"],
-            "image" => ["required", "mimes:png,jpg,jpeg", "max:2048"],
+            "image" => ["mimes:png,jpg,jpeg", "max:2048"],
             "description" => ["required"],
             "price" => ["required"],
             "stock" => ["required"],

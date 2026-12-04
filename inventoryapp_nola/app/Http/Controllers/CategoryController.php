@@ -48,7 +48,7 @@ class CategoryController extends Controller
         $products = $category->product;
 
         // return $category;
-        return view('category.detail', ["category" => $category]);
+        return view('category.detail', ["category" => $category, "products" => $products]);
     }
 
     public function edit($id) {

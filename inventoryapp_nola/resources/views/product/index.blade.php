@@ -16,11 +16,11 @@
         @forelse ($products as $product)
         <div class="col-4">
             <div class="card">
-                <img src="{{asset('image/'.$product->image)}}" alt="...">
+                <img src="{{asset('image/'.$product->image)}}" class="card-img-top" alt="...">
                 <div class="card-body">
                     <span class="badge bg-primary my-3">{{$product->category->name}}</span>
                     <h5 class="card-title">{{Str::limit($product->name, 20, '...')}}</h5>
-                    <p class="text-primary fw-bold">{{$product->price}}</p>
+                    <p class="text-primary fw-bold">{{$product->formattedPrice}}</p>
                     <p class="text-primary">Jumlah Stock: {{$product->stock}}</p>
                     <p class="card-text">{{Str::limit($product->description, 100, '...')}}</p>
                     <div class="d-grid">
